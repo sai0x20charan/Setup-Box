@@ -20,6 +20,8 @@ android {
 
     val url_debug:String=com.android.build.gradle.internal.cxx.configure.gradleLocalProperties(rootDir,providers).getProperty("SUPABASE_URL_DEBUG")
 
+    val tmdb_api_key:String=com.android.build.gradle.internal.cxx.configure.gradleLocalProperties(rootDir,providers).getProperty("TMDB_API_KEY") ?: ""
+
     defaultConfig {
         minSdk = 23
 
@@ -37,11 +39,13 @@ android {
             buildConfigField("String", "SUPABASE_ANON_KEY", "\"$key\"")
             buildConfigField("String", "SUPABASE_URL", "\"$url\"")
             buildConfigField("String", "GOOGLE_SERVER_CLIENT_ID", "\"$google_signin\"")
+            buildConfigField("String", "TMDB_API_KEY", "\"$tmdb_api_key\"")
         }
         debug {
             buildConfigField("String", "SUPABASE_ANON_KEY", "\"$key_debug\"")
             buildConfigField("String", "SUPABASE_URL", "\"$url_debug\"")
             buildConfigField("String", "GOOGLE_SERVER_CLIENT_ID", "\"$google_signin\"")
+            buildConfigField("String", "TMDB_API_KEY", "\"$tmdb_api_key\"")
         }
     }
     compileOptions {
@@ -72,6 +76,9 @@ dependencies {
     // Networking (Ktor)
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
+    implementation("io.ktor:ktor-client-content-negotiation:3.4.3")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.4.3")
+    implementation("androidx.datastore:datastore-preferences:1.1.4")
 
     // DI
     implementation(libs.hilt.android)

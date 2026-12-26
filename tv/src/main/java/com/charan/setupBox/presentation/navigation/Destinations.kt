@@ -6,10 +6,28 @@ import kotlinx.serialization.Serializable
 object HomeScreenNav
 
 @Serializable
-object LoginScreenNav
+object AuthScreenNav
+
+@Serializable
+object HomeScreenRoute
+
+@Serializable
+object LoginScreenRoute
+
+@Serializable
+data class OTPScreenRoute(val email: String)
 
 @Serializable
 data class OTPScreenNav(val email: String)
 
 @Serializable
-object SettingsScreenNav
+object SettingsScreenRoute
+
+@Serializable
+object ChannelsScreeRoute
+
+@Serializable
+object MoviesScreenRoute
+
+@Serializable
+object SearchScreenRoute

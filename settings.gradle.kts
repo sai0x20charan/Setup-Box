@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Setup Box"
+rootProject.name = "Set-Top Box"
 include(":mobile")
 include(":tv")
 include(":shared")
