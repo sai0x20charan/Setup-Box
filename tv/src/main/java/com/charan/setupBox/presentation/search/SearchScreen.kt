@@ -159,6 +159,14 @@ fun SearchScreen(
                                     onSearch = {
                                         isEditingQuery = false
                                         keyboardController?.hide()
+                                    },
+                                    onNext = {
+                                        isEditingQuery = false
+                                        keyboardController?.hide()
+                                    },
+                                    onDone = {
+                                        isEditingQuery = false
+                                        keyboardController?.hide()
                                     }
                                 ),
                                 textStyle = TextStyle(

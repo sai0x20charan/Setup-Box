@@ -134,7 +134,8 @@ fun HomeScreen(
                     tabItems.forEachIndexed { index, item ->
                         Tab(
                             selected = selectedTabIndex == index,
-                            onFocus = {
+                            onFocus = {},
+                            onClick = {
                                 if (selectedTabIndex != index) {
                                     selectedTabIndex = index
                                     navHostController.navigate(item.route) {
@@ -144,16 +145,6 @@ fun HomeScreen(
                                         launchSingleTop = true
                                         restoreState = true
                                     }
-                                }
-                            },
-                            onClick = {
-                                selectedTabIndex = index
-                                navHostController.navigate(item.route) {
-                                    popUpTo(navHostController.graph.startDestinationId) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
                                 }
                             },
                             colors = TabDefaults.pillIndicatorTabColors(
